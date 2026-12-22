@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siyob Party — Новогодний корпоратив</title>
+<meta name="claude:search" content="Сайт-приглашение на новогодний корпоратив Siyob Party. Гость видит дату, время и адрес, фотографии прошлого праздника и карту, и подтверждает присутствие через форму. Тёмно-красный праздничный фон с ёлочными шарами, золотой рамкой и рукописным шрифтом.">
+<meta name="description" content="Приглашение на новогодний корпоратив Siyob Party — 30 декабря, ресторан Grand Sultan.">
+<meta name="theme-color" content="#7a0610">
+<meta property="og:title" content="Siyob Party — Новогодний корпоратив">
+<meta property="og:description" content="Ждём Вас 30 декабря в 18:00, ресторан Grand Sultan, ул. Афросиёб, 36">
+<meta property="og:image" content="assets/photo1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Magnolia";src:url(assets/magnolia.woff2) format("woff2");font-display:swap}
+:root{--red:#8d0a14;--deep:#4d0208;--gold:#f2c14b;--gold2:#c98a1c;--ink:#fff7ea;--script:"Magnolia","Segoe Script",cursive;--ui:"Manrope",system-ui,sans-serif;--goldgrad:linear-gradient(180deg,#ffe08a 0%,#f2b93b 45%,#c47a10 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--deep);font:18px/1.5 var(--script);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-2;background:url(assets/bg.jpg) center top/cover,radial-gradient(120% 80% at 70% 10%,#c3111d,#6d040b 60%,#3d0106)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 0%,transparent,rgba(40,0,4,.35))}
+#snow{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+.page{position:relative;overflow:hidden}
+@supports (overflow:clip){.page{overflow:clip}}
+.deco{position:absolute;pointer-events:none;z-index:0;animation:sway 7s ease-in-out infinite;transform-origin:top center}
+.deco.l{left:-60px;width:min(42vw,300px)}
+.deco.r{right:-60px;width:min(42vw,300px);animation-delay:-3s}
+.deco.wide{display:none}
+@media(min-width:900px){.deco.l,.deco.r{width:340px}.deco.wide{display:block}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:0 clamp(14px,4vw,28px) calc(40px + env(safe-area-inset-bottom))}
+.frame{position:relative;z-index:1;border:2px solid var(--gold);border-top:0;padding:0 clamp(16px,5vw,44px) 56px;box-shadow:0 0 0 1px rgba(242,193,75,.15) inset}
+.frame::before{content:"";position:absolute;left:-2px;right:-2px;top:0;height:2px;background:var(--gold)}
+.hero{position:relative;text-align:center;padding:calc(40px + env(safe-area-inset-top)) 0 10px;isolation:isolate}
+.hero .top{position:absolute;left:50%;top:-10px;width:min(130%,900px);transform:translateX(-50%);z-index:-1;opacity:.95}
+.logo{display:inline-block;position:relative;margin-top:clamp(70px,16vw,120px);border:2px solid #fff;padding:clamp(10px,2.4vw,16px) clamp(18px,5vw,34px) clamp(4px,1vw,8px);color:#fff}
+.logo small{position:absolute;top:-.75em;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 clamp(10px,2.4vw,13px)/1.4 var(--ui);letter-spacing:.12em;padding:0 10px;background:linear-gradient(#a50c17,#a50c17) center/100% 60% no-repeat}
+.logo b{display:block;font:600 clamp(40px,11vw,72px)/1 "Playfair Display",Georgia,serif;letter-spacing:.02em}
+.year-w{position:relative;display:table;margin-inline:auto;margin-top:clamp(20px,5vw,34px)}
+.star{position:absolute;left:100%;top:-6%;width:clamp(64px,17vw,120px);margin-left:4px;animation:sway 5s ease-in-out infinite;transform-origin:50% 0}
+.year{font:800 clamp(58px,17vw,110px)/.9 var(--ui);letter-spacing:-.06em;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.invite{margin-top:clamp(28px,6vw,44px);font-size:clamp(22px,5.4vw,30px)}
+.title{margin-top:4px;font-size:clamp(44px,12vw,84px);line-height:1;font-weight:400;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.title span{display:block;padding-left:1em}
+.lead{margin:22px auto 0;max-width:30ch;font-size:clamp(19px,4.6vw,23px)}
+.lead em{font-style:normal;color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:30px auto 0;max-width:520px;text-align:left}
+.facts div{display:flex;gap:10px;align-items:baseline;font-size:clamp(17px,4.2vw,21px)}
+.facts span{color:#ffd9a8;opacity:.85}
+.facts b{font-weight:400;color:var(--gold)}
+@media(max-width:420px){.facts{grid-template-columns:1fr;max-width:280px}}
+.count{display:flex;justify-content:center;gap:clamp(8px,2.5vw,16px);margin:34px 0 0;font-family:var(--ui)}
+.count div{min-width:68px;padding:12px 6px 10px;border:1px solid rgba(242,193,75,.5);border-radius:14px;background:rgba(60,0,6,.35);backdrop-filter:blur(4px)}
+.count b{display:block;font-size:clamp(24px,6vw,32px);font-weight:800;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
+.count small{font-size:12px;font-weight:600;opacity:.8}
+.count-done{font-size:26px;color:var(--gold);margin-top:30px}
+</style>
+<div class="page">
+<img class="deco r wide" src="assets/right.webp" alt="" style="top:40px">
+<img class="deco l wide" src="assets/left.webp" alt="" style="top:-40px">
+<img class="deco l" src="assets/left.webp" alt="" style="top:760px">
+<img class="deco r" src="assets/right.webp" alt="" style="top:1350px">
+<img class="deco l" src="assets/left.webp" alt="" style="top:2400px">
+<img class="deco r" src="assets/right.webp" alt="" style="top:3200px">
+
+<main class="wrap">
+<div class="frame">
+<header class="hero">
+  <img class="top" src="assets/top.webp" alt="" fetchpriority="high">
+  <div class="logo" aria-label="Siyob Group of Companies"><small>GROUP OF COMPANIES</small><b>SIYOB</b></div>
+  <div class="year-w"><div class="year" aria-label="2027">2027</div><img class="star" src="assets/star.webp" alt=""></div>
+  <p class="invite">Приглашаем Вас на наш</p>
+  <h1 class="title">Новогодний <span>корпоратив</span></h1>
+  <p class="lead"><em>“Siyob Party”</em>, где мы вместе проводим уходящий год, поделимся теплом, улыбками и праздничным настроением</p>
+  <div class="facts">
+    <div><span>Дата:</span><b id="fDate">30.12.2026</b></div>
+    <div><span>Адрес:</span><b>ул. Афросиёб, 36</b></div>
+    <div><span>Время:</span><b id="fTime">18:00</b></div>
+    <div><span>Ресторан</span><b>Grand Sultan</b></div>
+  </div>
+  <div id="count" class="count" aria-live="off"></div>
+</header>
+
+<style>
+.sep{height:1px;margin:44px auto;width:70%;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.sep::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);color:var(--gold);font:14px var(--ui);padding:0 10px;background:transparent;text-shadow:0 0 10px rgba(242,193,75,.8)}
+.text{text-align:center;position:relative;z-index:1}
+.text h2{font-weight:400;font-size:clamp(32px,8vw,44px);color:var(--gold);margin-bottom:12px;line-height:1.1}
+.text p{font-size:clamp(19px,4.6vw,23px);max-width:34ch;margin:0 auto 14px}
+.text p.gold{color:var(--gold)}
+.sign{margin-top:22px!important}
+</style>
+<div class="sep"></div>
+<section class="text">
+  <h2>Команда</h2>
+  <p>Новый год — это не только праздник, но и время для новых возможностей. Наш корпоратив — это пристанище для коллег, которые находятся в поиске приятного времяпрепровождения и тёплой атмосферы.</p>
+  <p class="sign">С уважением</p>
+</section>
+<div class="sep"></div>
+<section class="text">
+  <h2>Дорогой Гость</h2>
+  <p>И теперь нам особенно хочется разделить этот момент с вами — увидеть вас рядом в этот день, в кругу людей, которым мы искренне рады. Ваше присутствие сделает начало этого праздника теплее.</p>
+  <p class="gold">Мы создавали это мероприятие с большой любовью как пространство, в котором хочется чувствовать уют, комфорт и красоту каждый момент.</p>
+</section>
+
+<style>
+.gal{position:relative;z-index:1;margin:0 calc(-1 * clamp(16px,5vw,44px))}
+.gal h2{text-align:center;font-weight:400;font-size:clamp(30px,7.5vw,42px);color:var(--gold);margin-bottom:6px}
+.gal>p{text-align:center;font-size:19px;opacity:.85;margin-bottom:16px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px clamp(16px,5vw,44px) 10px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 86%;scroll-snap-align:center;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#300;box-shadow:0 10px 24px rgba(0,0,0,.4),0 0 0 2px rgba(242,193,75,.55);aspect-ratio:3/2}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.strip button:hover img{transform:scale(1.04)}
+.strip button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:8px;font-family:var(--ui)}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(60,0,6,.4);color:var(--gold);font-size:20px;cursor:pointer}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}.dots i.on{background:var(--gold);width:20px;border-radius:4px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh}
+dialog::backdrop{background:rgba(20,0,2,.88);backdrop-filter:blur(4px)}
+dialog img{max-width:96vw;max-height:88vh;border-radius:10px;object-fit:contain}
+dialog button{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#7a0610;font:700 22px var(--ui);cursor:pointer}
+</style>
+<div class="sep"></div>
+<section class="gal" aria-label="Фотографии">
+  <h2>Как это было</h2>
+  <p>Тёплые моменты прошлого праздника</p>
+  <div class="strip" id="strip"></div>
+  <div class="nav"><button id="prev" aria-label="Предыдущее фото">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Следующее фото">›</button></div>
+</section>
+<dialog id="lb"><button id="lbClose" aria-label="Закрыть">×</button><img id="lbImg" alt=""></dialog>
+
+<style>
+.card{position:relative;z-index:1;background:#fff;color:#1d1d1f;border-radius:22px;padding:clamp(22px,6vw,34px);font-family:var(--ui);box-shadow:0 20px 50px rgba(0,0,0,.4);max-width:480px;margin:0 auto}
+.card h2{font-size:clamp(22px,5.6vw,27px);font-weight:700;line-height:1.2;text-align:center;margin-bottom:22px}
+.card label{display:block;font-size:14px;font-weight:600;color:#555;margin:0 0 6px}
+.card input[type=text],.card input[type=tel]{width:100%;height:52px;border:1.5px solid #cfcfd4;border-radius:12px;padding:0 14px;font:500 16px var(--ui);color:#1d1d1f;margin-bottom:16px;background:#fff}
+.card input:focus{outline:none;border-color:#e0a210;box-shadow:0 0 0 3px rgba(242,193,75,.35)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;display:flex;align-items:center;justify-content:center;height:48px;border:1.5px solid #cfcfd4;border-radius:12px;font-size:15px;color:#333;cursor:pointer;transition:.2s}
+.seg input:checked+label{border-color:#8d0a14;background:#8d0a14;color:#fff}
+.seg input:focus-visible+label{box-shadow:0 0 0 3px rgba(242,193,75,.6)}
+.btn{width:100%;height:54px;border:0;border-radius:12px;background:linear-gradient(#ffcd2e,#f3b10f);color:#fff;font:700 18px var(--ui);cursor:pointer;text-shadow:0 1px 1px rgba(0,0,0,.15);box-shadow:0 6px 16px rgba(243,177,15,.45);transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:3px solid #8d0a14;outline-offset:2px}
+.err{color:#c0121f;font-size:13px;margin:-10px 0 12px;min-height:0}
+.ok{text-align:center;padding:10px 0}
+.ok .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#8d0a14;color:#fff;display:grid;place-items:center;font-size:32px}
+.ok p{color:#444;margin-top:6px}
+.ok button{margin-top:14px;border:0;background:none;color:#8d0a14;font:600 14px var(--ui);text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<div class="sep"></div>
+<section id="rsvp">
+  <div class="card">
+    <form id="form" novalidate>
+      <h2>Подтвердите<br>присутствие</h2>
+      <label for="name">Имя и фамилия</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Например, Анвар Каримов" maxlength="80" required>
+      <p class="err" id="nameErr" hidden>Пожалуйста, укажите имя</p>
+      <label for="phone">Телефон</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998 __ ___ __ __" maxlength="20">
+      <div class="seg" role="radiogroup" aria-label="Присутствие">
+        <input type="radio" name="attend" id="yes" value="Приду" checked><label for="yes">Приду</label>
+        <input type="radio" name="attend" id="no" value="Не смогу"><label for="no">Не смогу</label>
+      </div>
+      <button class="btn" id="send" type="submit">Отправить</button>
+      <p class="err" id="sendErr" hidden style="margin:12px 0 0;text-align:center">Не удалось отправить. Проверьте интернет и попробуйте ещё раз.</p>
+    </form>
+    <div class="ok" id="ok" hidden>
+      <div class="ic">✓</div>
+      <h2 style="margin:0" id="okTitle">Спасибо!</h2>
+      <p id="okText">Ваш ответ получен. До встречи на празднике!</p>
+      <button type="button" id="again">Изменить ответ</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.loc h2{margin-bottom:16px}
+.map{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#eee linear-gradient(135deg,#f6f1ea,#ece3d6)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.links a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;text-align:center;line-height:1.25;border-radius:12px;border:1.5px solid #8d0a14;color:#8d0a14;font:700 14px var(--ui);text-decoration:none}
+.links a:hover,.links a:last-child{background:#8d0a14;color:#fff}
+.addr{text-align:center;margin-top:18px;font-size:21px}.addr b{font-weight:400;color:var(--gold)}
+</style>
+<div class="sep"></div>
+<section class="loc">
+  <div class="card">
+    <h2>Локация</h2>
+    <div class="map"><iframe title="Яндекс Карта: ресторан Гранд Султан" loading="lazy" allowfullscreen src="https://yandex.uz/map-widget/v1/?ll=66.985230%2C39.684225&z=17&pt=66.985230%2C39.684225%2Cpm2rdl&lang=ru_RU"></iframe></div>
+    <div class="links">
+      <a href="https://yandex.uz/maps/-/CXhmzPM7" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+      <a href="https://yandex.uz/maps/?rtext=~39.684225%2C66.985230&rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
+    </div>
+  </div>
+  <p class="addr">Адрес: <b>ул. Афросиёб, 36</b></p>
+</section>
+
+<style>
+.end{text-align:center;margin-top:46px;position:relative;z-index:1}
+.end h2{font-weight:400;font-size:clamp(56px,15vw,92px);line-height:1;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.foot{text-align:center;font:500 13px var(--ui);opacity:.6;margin-top:22px}
+</style>
+<section class="end"><h2>Ждём Вас!</h2></section>
+</div>
+<p class="foot">© SIYOB Group of Companies</p>
+</main>
+</div>
+
+<script>
+{
+/* ===== НАСТРОЙКИ ===== */
+// URL веб-приложения Google Apps Script (см. README). Пока пусто — форма работает в демо-режиме.
+const SCRIPT_URL = "";
+// Дата и время праздника (часовой пояс Ташкента, UTC+5)
+const EVENT = new Date("2026-12-30T18:00:00+05:00");
+const PHOTOS = [1,2,3,4,5].map(i => ({s:`assets/photo${i}_s.jpg`, l:`assets/photo${i}.jpg`}));
+
+/* ===== Дата в шапке ===== */
+const p2 = n => String(n).padStart(2,"0");
+const loc = new Date(EVENT.getTime() + 5*3600e3);
+document.getElementById("fDate").textContent = `${p2(loc.getUTCDate())}.${p2(loc.getUTCMonth()+1)}.${loc.getUTCFullYear()}`;
+document.getElementById("fTime").textContent = `${p2(loc.getUTCHours())}:${p2(loc.getUTCMinutes())}`;
+
+/* ===== Обратный отсчёт ===== */
+const countEl = document.getElementById("count");
+const plural = (n, f) => f[(n%10==1&&n%100!=11)?0:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?1:2];
+function tick(){
+  let d = EVENT - Date.now();
+  if (d <= 0){ countEl.className="count-done"; countEl.textContent="Праздник начался!"; return; }
+  const parts = [[Math.floor(d/864e5),["день","дня","дней"]],[Math.floor(d/36e5)%24,["час","часа","часов"]],[Math.floor(d/6e4)%60,["минута","минуты","минут"]],[Math.floor(d/1e3)%60,["секунда","секунды","секунд"]]];
+  countEl.innerHTML = parts.map(([n,f]) => `<div><b>${n}</b><small>${plural(n,f)}</small></div>`).join("");
+}
+tick(); const tickTimer = setInterval(() => { tick(); if (EVENT <= Date.now()) clearInterval(tickTimer); }, 1000);
+
+/* ===== Галерея ===== */
+const strip = document.getElementById("strip"), dots = document.getElementById("dots");
+strip.innerHTML = PHOTOS.map((p,i) => `<button type="button" data-i="${i}" aria-label="Открыть фото ${i+1}"><img src="${p.s}" alt="Гости за праздничным столом, фото ${i+1}" loading="lazy" decoding="async"></button>`).join("");
+dots.innerHTML = PHOTOS.map(() => "<i></i>").join("");
+const items = [...strip.children], dotEls = [...dots.children];
+let cur = 0;
+const go = i => { cur = (i + items.length) % items.length; items[cur].scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"}); };
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6){ cur = +e.target.dataset.i; dotEls.forEach((d,k) => d.classList.toggle("on", k===cur)); } }), {root:strip, threshold:[.6]});
+items.forEach(b => io.observe(b));
+document.getElementById("prev").onclick = () => go(cur-1);
+document.getElementById("next").onclick = () => go(cur+1);
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg");
+let lbI = 0;
+const openLb = i => { lbI = (i + PHOTOS.length) % PHOTOS.length; lbImg.src = PHOTOS[lbI].l; if (!lb.open) lb.showModal(); };
+strip.addEventListener("click", e => { const b = e.target.closest("button"); if (b) openLb(+b.dataset.i); });
+document.getElementById("lbClose").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+addEventListener("keydown", e => {
+  if (e.target.matches("input")) return;
+  if (e.key === "ArrowRight") lb.open ? openLb(lbI+1) : go(cur+1);
+  if (e.key === "ArrowLeft") lb.open ? openLb(lbI-1) : go(cur-1);
+});
+let tx = 0;
+lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) openLb(lbI + (dx < 0 ? 1 : -1)); });
+
+/* ===== Форма ===== */
+const form = document.getElementById("form"), ok = document.getElementById("ok"), send = document.getElementById("send");
+const nameEl = document.getElementById("name"), nameErr = document.getElementById("nameErr"), sendErr = document.getElementById("sendErr");
+const KEY = "siyobParty2027";
+const store = { get(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} } };
+function showOk(attend){
+  form.hidden = true; ok.hidden = false;
+  document.getElementById("okTitle").textContent = attend === "Не смогу" ? "Спасибо за ответ!" : "Спасибо!";
+  document.getElementById("okText").textContent = attend === "Не смогу" ? "Жаль, что не получится. С наступающим Новым годом!" : "Ваш ответ получен. До встречи на празднике!";
+}
+const saved = store.get(); if (saved) showOk(saved.attend);
+document.getElementById("again").onclick = () => { ok.hidden = true; form.hidden = false; nameEl.focus(); };
+nameEl.addEventListener("input", () => nameErr.hidden = true);
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  sendErr.hidden = true;
+  const name = nameEl.value.trim();
+  if (name.length < 2){ nameErr.hidden = false; nameEl.focus(); return; }
+  const data = new URLSearchParams({ name, phone: document.getElementById("phone").value.trim(), attend: form.attend.value, updated: saved ? "повторный ответ" : "" });
+  send.disabled = true; send.textContent = "Отправляем…";
+  try {
+    if (SCRIPT_URL) await fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", body:data });
+    else { console.warn("SCRIPT_URL не задан — демо-режим, данные никуда не отправлены"); await new Promise(r => setTimeout(r, 600)); }
+    store.set({ name, attend: form.attend.value, at: Date.now() });
+    showOk(form.attend.value);
+  } catch (err) {
+    sendErr.hidden = false;
+  } finally { send.disabled = false; send.textContent = "Отправить"; }
+});
+
+/* ===== Золотые искры ===== */
+const cv = document.getElementById("snow"), cx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, dpr, flakes = [];
+function size(){ dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const n = Math.round(Math.min(90, W*H/14000)); flakes = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, r:.6+Math.random()*1.8, v:.2+Math.random()*.6, a:Math.random()*6.28, g:Math.random()<.6})); }
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for (const f of flakes){
+    f.y += f.v; f.a += .01; f.x += Math.sin(f.a)*.3;
+    if (f.y > H+5){ f.y = -5; f.x = Math.random()*W; }
+    cx.globalAlpha = .55 + Math.sin(f.a*3)*.35;
+    cx.fillStyle = f.g ? "#ffd36b" : "#fff";
+    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
+  }
+  if (!reduce) requestAnimationFrame(draw);
+}
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(size, 150); });
+size(); draw();
+}
+</script>
+</body>
+</html>
